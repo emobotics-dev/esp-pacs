@@ -289,3 +289,26 @@ TIMG1:
 
 "EFUSE,I2C0,I2S0,UART0,SPI[01],USB_DEVICE,LP_UART,LP_WDT,PARL_IO,PAU,PMU,MCPWM0":
   _include: ../../../common_patches/int_strip.yaml
+
+# The ESP32-S31 base SVD declares no radio interrupts at all, so esp-hal
+# generates no vector-table entries for them and esp-radio's `WIFI_MAC` /
+# `WIFI_PWR` / `WIFI_BB` handlers are never dispatched.
+#
+# Values are the ESP-IDF v6.1 interrupt source indices from
+# `components/soc/esp32s31/include/soc/interrupts.h`; ESP-IDF spells them
+# `ETS_MODEM_WIFI_*_INTR_SOURCE`, but every other chip's PAC (and esp-radio's
+# handler symbols) use the unprefixed names, so they keep those here.
+#
+# Cross-checked: of the 137 interrupts this PAC already defines, 115 appear in
+# that ESP-IDF enum and all 115 agree on the number, with no disagreements.
+MODEM_SYSCON:
+  _add:
+    _interrupts:
+      WIFI_MAC:
+        value: 120
+      WIFI_MAC_NMI:
+        value: 121
+      WIFI_PWR:
+        value: 122
+      WIFI_BB:
+        value: 123

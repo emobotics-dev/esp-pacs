@@ -225,6 +225,14 @@ pub enum Interrupt {
     HP_PARLIO_TX               = 118,
     #[doc = "119 - ASSIST_DEBUG"]
     ASSIST_DEBUG               = 119,
+    #[doc = "120 - WIFI_MAC"]
+    WIFI_MAC                   = 120,
+    #[doc = "121 - WIFI_MAC_NMI"]
+    WIFI_MAC_NMI               = 121,
+    #[doc = "122 - WIFI_PWR"]
+    WIFI_PWR                   = 122,
+    #[doc = "123 - WIFI_BB"]
+    WIFI_BB                    = 123,
     #[doc = "134 - CORDIC"]
     CORDIC                     = 134,
     #[doc = "135 - ZERO_DET"]
@@ -398,6 +406,10 @@ impl Interrupt {
             117 => Ok(Interrupt::HP_PARLIO_RX),
             118 => Ok(Interrupt::HP_PARLIO_TX),
             119 => Ok(Interrupt::ASSIST_DEBUG),
+            120 => Ok(Interrupt::WIFI_MAC),
+            121 => Ok(Interrupt::WIFI_MAC_NMI),
+            122 => Ok(Interrupt::WIFI_PWR),
+            123 => Ok(Interrupt::WIFI_BB),
             134 => Ok(Interrupt::CORDIC),
             135 => Ok(Interrupt::ZERO_DET),
             136 => Ok(Interrupt::LP_WDT),
